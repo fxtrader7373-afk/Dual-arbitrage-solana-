@@ -1,0 +1,35 @@
+[bot]
+name = "dual-mev-paper"
+database_path = "bot.sqlite3"
+paper_only = true
+start_paused = false
+min_final_profit_usdc = 10.0
+# Correct rule: flash capital is 8%-10% of *current target pool liquidity/reserves*.
+# Example: $100,000 liquidity => $8,000-$10,000 paper flash size.
+min_flash_pct_pool_liquidity = 0.08
+max_flash_pct_pool_liquidity = 0.10
+pump_migration_min_liquidity_usdc = 12000.0
+
+[feeds]
+# public_live = free public RPC/WebSocket only, no fake/demo opportunities.
+# demo = random simulator for UI testing only. Do NOT use for paper performance.
+mode = "public_live"
+pumpportal_ws = "wss://pumpportal.fun/api/data"
+# Always free/public RPC endpoints. The bot rotates/falls back on rate limits.
+solana_rpc_endpoints = [
+  "https://api.mainnet-beta.solana.com",
+  "https://solana-api.projectserum.com"
+]
+helius_rpc = "" # optional free-tier backup only if you add your own free key
+
+[telegram]
+enabled = false
+token = ""
+allowed_chat_ids = []
+hourly_alerts = true
+daily_overview = true
+
+[tui]
+enabled = true
+refresh_ms = 500
+log_lines = 16

@@ -1,0 +1,27 @@
+[package]
+name = "dual_mev_paper_bot"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+description = "Paper-trading MEV/arbitrage research bot with Telegram controls, TUI dashboard, and SQLite audit trail. Live execution is intentionally disabled."
+
+[dependencies]
+anyhow = "1"
+chrono = { version = "0.4", features = ["serde"] }
+clap = { version = "4", features = ["derive", "env"] }
+crossterm = "0.27"
+dashmap = "5"
+futures-util = "0.3"
+rand = "0.8"
+ratatui = "0.26"
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+rusqlite = { version = "0.31", features = ["bundled", "chrono"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+teloxide = { version = "0.12", features = ["macros", "rustls"], default-features = false }
+tokio = { version = "1", features = ["full"] }
+tokio-tungstenite = { version = "0.23", features = ["rustls-tls-webpki-roots"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["fmt", "env-filter"] }
+uuid = { version = "1", features = ["v4", "serde"] }
